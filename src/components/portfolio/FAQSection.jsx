@@ -523,7 +523,7 @@ export default function FAQSection({ onNavigate }) {
                   {/* Smooth Expandable Answer */}
                   <div
                     style={{
-                      maxHeight: isOpen ? '240px' : '0px',
+                      maxHeight: isOpen ? '420px' : '0px',
                       overflow: 'hidden',
                       transition: 'max-height 0.44s cubic-bezier(0.16, 1, 0.3, 1)',
                     }}

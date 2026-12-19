@@ -444,7 +444,7 @@ export default function ServicesSection() {
                 {/* Expandable Deliverables & Quote Panel */}
                 <div
                   style={{
-                    maxHeight: isOpen ? '260px' : '0px',
+                    maxHeight: isOpen ? '560px' : '0px',
                     overflow: 'hidden',
                     transition: 'max-height 0.45s cubic-bezier(0.16, 1, 0.3, 1)',
                   }}
@@ -467,11 +467,9 @@ export default function ServicesSection() {
                       ))}
                     </div>
                     <div
+                      className="flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                       style={{
-                        display: 'flex',
-                        justifyContent: 'space-between',
-                        alignItems: 'center',
-                        paddingTop: '0.75rem',
+                        paddingTop: '0.85rem',
                         borderTop: '1px solid rgba(9,9,11,0.08)',
                       }}
                     >
@@ -482,6 +480,7 @@ export default function ServicesSection() {
                         href="https://www.fiverr.com/rifat_designer9"
                         target="_blank"
                         rel="noopener noreferrer"
+                        className="w-fit shrink-0"
                         style={{
                           display: 'inline-flex',
                           alignItems: 'center',
@@ -491,14 +490,15 @@ export default function ServicesSection() {
                           fontWeight: 600,
                           letterSpacing: '0.08em',
                           textTransform: 'uppercase',
+                          whiteSpace: 'nowrap',
                           color: '#FFFFFF',
                           background: INK,
-                          padding: '0.48rem 1.05rem',
+                          padding: '0.52rem 1.15rem',
                           borderRadius: '9999px',
                           textDecoration: 'none',
                         }}
                       >
-                        Get quote <ArrowUpRight style={{ width: 12, height: 12 }} />
+                        Get quote <ArrowUpRight style={{ width: 12, height: 12, flexShrink: 0 }} />
                       </a>
                     </div>
                   </div>
