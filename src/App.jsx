@@ -286,7 +286,6 @@ function About() {
           </p>
           {/* Floating availability badge */}
           <div style={{ display:'inline-flex', alignItems:'center', gap:10, padding:'.6rem 1.15rem', border:`1px solid ${LINE}`, borderRadius:'9999px', background:'#FFFFFF', boxShadow:'0 4px 18px rgba(0,0,0,0.04)', animation:'float 3s ease-in-out infinite' }}>
-            <span className="pulse-dot" style={{ width:7, height:7, borderRadius:'50%', background:'#22C55E', flexShrink:0 }} />
             <span style={{ fontFamily:INTER, fontSize:'.68rem', color:'#27272A', letterSpacing:'.12em', textTransform:'uppercase', fontWeight:600 }}>Available for new projects</span>
           </div>
         </Reveal>
@@ -1208,7 +1207,6 @@ function Contact({ onTicketCreated }) {
           <CpField label="LinkedIn" value="rowson-khan-80240b373" href="https://www.linkedin.com/in/rowson-khan-80240b373/" />
           <CpField label="Discord" value="xohanisdead" />
           <div style={{ display:'inline-flex', alignItems:'center', gap:10, marginTop:'1.5rem', padding:'.55rem 1.1rem', border:'1px solid rgba(255,255,255,0.16)', borderRadius:'9999px', background:'rgba(255,255,255,0.04)' }}>
-            <span className="pulse-dot" style={{ width:7, height:7, borderRadius:'50%', background:'#22C55E', flexShrink:0 }} />
             <span style={{ fontFamily:INTER, fontSize:'.68rem', fontWeight:600, color:'rgba(255,255,255,0.85)', letterSpacing:'.08em', textTransform:'uppercase' }}>Currently available for new projects</span>
           </div>
         </Reveal>
@@ -2002,7 +2000,6 @@ export default function App() {
               {/* Availability & Location row */}
               <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-zinc-900/10" style={{ fontFamily:INTER, fontSize:'0.75rem', color:'#27272A' }}>
                 <span className="inline-flex items-center gap-2 font-medium">
-                  <span style={{ width:7, height:7, borderRadius:'9999px', background:'#22C55E', display:'inline-block' }} />
                   <span>Available for Projects</span>
                 </span>
                 <span className="inline-flex items-center gap-1.5 text-zinc-600">
@@ -2088,7 +2085,6 @@ export default function App() {
               }}
             >
               <span style={{ display:'inline-flex', alignItems:'center', gap:'0.5rem' }}>
-                <span style={{ width:8, height:8, borderRadius:'9999px', background:'#22C55E', display:'inline-block' }} />
                 <span>Available for Projects</span>
               </span>
               <span aria-hidden="true" style={{ color:'#A1A1AA' }}>/</span>
@@ -2351,7 +2347,6 @@ export default function App() {
 
               <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', fontFamily:INTER, fontSize:'0.72rem', color:'#A1A1AA' }}>
                 <span style={{ display:'inline-flex', alignItems:'center', gap:'0.45rem' }}>
-                  <span style={{ width:7, height:7, borderRadius:'9999px', background:'#22C55E', display:'inline-block' }} />
                   Available for Projects
                 </span>
                 <span>Dhaka, Bangladesh</span>
