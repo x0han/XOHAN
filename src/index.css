@@ -31,9 +31,9 @@
 
 @layer base {
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: auto; }
   body {
-    background-color: #070A12;
+    background-color: #03050F;
     color: rgba(255,255,255,0.82);
     font-family: 'Space Grotesk', sans-serif;
     line-height: 1.6;
@@ -313,7 +313,7 @@
 a, button { transition-timing-function: cubic-bezier(0.23,1,0.32,1); }
 
 /* ─── Smooth scroll on all scroll containers ── */
-html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+html { scroll-behavior: auto; scroll-padding-top: 0px; }
 
 /* ─── About stats grid ── */
 .stats-grid-cell {
@@ -432,11 +432,11 @@ a, button, [role='button'] { cursor: pointer; }
 }
 .pulse-dot { animation: pulse-glow 2.2s ease-in-out infinite; }
 
-/* ─── Crimson scrollbar ── */
-::-webkit-scrollbar-thumb { background: #DC143C !important; }
+/* ─── Monochrome scrollbar ── */
+::-webkit-scrollbar-thumb { background: #52525B !important; }
 
-/* ─── Crimson selection ── */
-::selection { background: rgba(220,20,60,0.3); color: #fff; }
+/* ─── Monochrome selection ── */
+::selection { background: rgba(9,9,11,0.2); color: #fff; }
 
 /* ─── fade-in keyframe (testimonial carousel) ── */
 @keyframes fade-in {
@@ -451,8 +451,8 @@ a, button, [role='button'] { cursor: pointer; }
 }
 
 @keyframes sn-pulse {
-  0%,100% { box-shadow: 0 0 0 1px rgba(255,255,255,0.03), 0 4px 20px rgba(0,0,0,0.85), inset 0 1px 0 rgba(255,255,255,0.04), 0 0 0 0   rgba(220,20,60,0.12); }
-  50%     { box-shadow: 0 0 0 1px rgba(255,255,255,0.03), 0 4px 20px rgba(0,0,0,0.85), inset 0 1px 0 rgba(255,255,255,0.04), 0 0 0 9px rgba(220,20,60,0);    }
+  0%,100% { box-shadow: 0 0 0 1px rgba(255,255,255,0.04), 0 4px 20px rgba(0,0,0,0.85), inset 0 1px 0 rgba(255,255,255,0.06), 0 0 0 0   rgba(255,255,255,0.14); }
+  50%     { box-shadow: 0 0 0 1px rgba(255,255,255,0.04), 0 4px 20px rgba(0,0,0,0.85), inset 0 1px 0 rgba(255,255,255,0.06), 0 0 0 9px rgba(255,255,255,0);    }
 }
 
 @keyframes sn-ring {
@@ -471,6 +471,24 @@ a, button, [role='button'] { cursor: pointer; }
 }
 
 
+
+/* ─── Kinetic full-screen sections (desktop) ── */
+@media (min-width: 768px) {
+  .kinetic-section {
+    height: 100svh;
+    min-height: 580px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .kinetic-section::-webkit-scrollbar {
+    display: none;
+  }
+}
 
 /* ─── Mobile-safe full-screen hero height ── */
 /* 100svh = viewport minus mobile browser chrome (address bar, etc.)  */

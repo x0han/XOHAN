@@ -4,9 +4,8 @@ import { Menu, X } from 'lucide-react';
 
 const links = [
   { label: 'About', href: '#about' },
-  { label: 'Skills', href: '#skills' },
+  { label: 'Services', href: '#services' },
   { label: 'Work', href: '#portfolio' },
-  { label: 'Process', href: '#process' },
   { label: 'Contact', href: '#contact' },
 ];
 
@@ -50,27 +49,24 @@ export default function Navbar() {
         </button>
 
         {/* Desktop nav */}
-        <nav className="hidden md:flex items-center gap-0">
+        <nav className="hidden md:flex items-center gap-1">
           {links.map((l) => (
             <button
               key={l.label}
               onClick={() => go(l.href)}
-              className="px-5 py-2 font-mono text-xs text-white/40 hover:text-white tracking-widest uppercase transition-colors duration-200 link-draw"
+              className="px-4 py-2 font-sans text-xs font-medium text-white/55 hover:text-white tracking-wider uppercase transition-colors duration-200 link-draw"
             >
               {l.label}
             </button>
           ))}
         </nav>
 
-        <a
-          href="https://www.fiverr.com/rifat_designer9"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn-primary hidden md:inline-flex"
-          style={{ padding: '9px 20px', fontSize: '0.75rem' }}
+        <button
+          onClick={() => go('#contact')}
+          className="hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold tracking-wider uppercase text-white border border-blue-400/35 bg-blue-500/15 hover:bg-blue-500/25 hover:border-blue-400/60 transition-all duration-300 shadow-[0_0_20px_rgba(59,130,246,0.2)] hover:shadow-[0_0_28px_rgba(59,130,246,0.4)]"
         >
-          Hire Me
-        </a>
+          Get in Touch
+        </button>
 
         <button onClick={() => setOpen(!open)} className="md:hidden text-white/60 hover:text-white transition-colors">
           {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -95,9 +91,12 @@ export default function Navbar() {
                 </button>
               ))}
               <div className="pt-3">
-                <a href="https://www.fiverr.com/rifat_designer9" target="_blank" rel="noopener noreferrer" className="btn-primary">
-                  Hire Me
-                </a>
+                <button
+                  onClick={() => go('#contact')}
+                  className="inline-flex items-center justify-center px-6 py-2.5 rounded-full text-xs font-semibold tracking-wider uppercase text-white border border-blue-400/35 bg-blue-500/15 hover:bg-blue-500/25 transition-all duration-300"
+                >
+                  Get in Touch
+                </button>
               </div>
             </div>
           </motion.div>

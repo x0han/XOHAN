@@ -1,149 +1,272 @@
 import { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 
-const TYPED_ROLE = 'Discord Server Designer & UI/UX Designer';
+const LETTERS = ['X', 'O', 'H', 'A', 'N'];
 
-const stagger = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.12, delayChildren: 0.2 } },
-};
-const item = {
-  hidden: { opacity: 0, y: 28 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.9, ease: [0.16, 1, 0.3, 1] } },
-};
+function OrbitalRing({ prefersReducedMotion }) {
+  return (
+    <motion.div
+      aria-hidden="true"
+      initial={
+        prefersReducedMotion
+          ? { opacity: 1, scale: 1, y: 0 }
+          : { opacity: 0, scale: 1.28, y: -72 }
+      }
+      animate={{ opacity: 1, scale: 1, y: 0 }}
+      transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
+      className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-[58%] sm:-translate-y-[56%] w-[min(86vw,460px)] sm:w-[min(72vw,580px)] lg:w-[min(54vw,660px)] aspect-square flex items-center justify-center"
+    >
+      {/* Deep atmospheric corona */}
+      <div
+        className="absolute inset-[-18%] rounded-full opacity-75"
+        style={{
+          background:
+            'radial-gradient(circle at 50% 42%, rgba(59,130,246,0.22) 0%, rgba(37,99,235,0.12) 38%, rgba(6,182,212,0.06) 58%, transparent 72%)',
+          filter: 'blur(36px)',
+        }}
+      />
+
+      {/* Inner eclipse depth disc */}
+      <div
+        className="absolute inset-[6%] rounded-full"
+        style={{
+          background:
+            'radial-gradient(circle at 50% 50%, rgba(7,10,18,0.92) 48%, rgba(37,99,235,0.14) 88%, transparent 100%)',
+        }}
+      />
+
+      {/* Outer neon bloom ring */}
+      <svg
+        viewBox="0 0 400 400"
+        className="absolute inset-0 w-full h-full overflow-visible"
+        style={{ filter: 'blur(10px)' }}
+      >
+        <defs>
+          <linearGradient id="xohan-bloom-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#60A5FA" stopOpacity="0.95" />
+            <stop offset="50%" stopColor="#3B82F6" stopOpacity="0.85" />
+            <stop offset="100%" stopColor="#06B6D4" stopOpacity="0.95" />
+          </linearGradient>
+        </defs>
+        <circle
+          cx="200"
+          cy="200"
+          r="182"
+          fill="none"
+          stroke="url(#xohan-bloom-grad)"
+          strokeWidth="9"
+          opacity="0.85"
+        />
+      </svg>
+
+      {/* Crisp white-hot orbital core ring */}
+      <svg
+        viewBox="0 0 400 400"
+        className="absolute inset-0 w-full h-full overflow-visible"
+        style={{
+          filter:
+            'drop-shadow(0 0 10px rgba(96,165,250,0.9)) drop-shadow(0 0 28px rgba(59,130,246,0.55))',
+        }}
+      >
+        <defs>
+          <linearGradient id="xohan-core-grad" x1="15%" y1="0%" x2="85%" y2="100%">
+            <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.98" />
+            <stop offset="35%" stopColor="#93C5FD" stopOpacity="0.95" />
+            <stop offset="70%" stopColor="#3B82F6" stopOpacity="0.85" />
+            <stop offset="100%" stopColor="#06B6D4" stopOpacity="0.9" />
+          </linearGradient>
+        </defs>
+        <circle
+          cx="200"
+          cy="200"
+          r="182"
+          fill="none"
+          stroke="url(#xohan-core-grad)"
+          strokeWidth="1.75"
+        />
+      </svg>
+
+      {/* Sweeping specular orbital light */}
+      {!prefersReducedMotion && (
+        <motion.svg
+          viewBox="0 0 400 400"
+          className="absolute inset-0 w-full h-full overflow-visible"
+          animate={{ rotate: 360 }}
+          transition={{ duration: 16, repeat: Infinity, ease: 'linear' }}
+          style={{
+            filter:
+              'drop-shadow(0 0 14px rgba(255,255,255,0.95)) drop-shadow(0 0 32px rgba(6,182,212,0.8))',
+          }}
+        >
+          <defs>
+            <linearGradient id="xohan-sweep-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#06B6D4" stopOpacity="0" />
+              <stop offset="55%" stopColor="#93C5FD" stopOpacity="0.8" />
+              <stop offset="100%" stopColor="#FFFFFF" stopOpacity="1" />
+            </linearGradient>
+          </defs>
+          <circle
+            cx="200"
+            cy="200"
+            r="182"
+            fill="none"
+            stroke="url(#xohan-sweep-grad)"
+            strokeWidth="3.2"
+            strokeLinecap="round"
+            strokeDasharray="210 940"
+          />
+        </motion.svg>
+      )}
+    </motion.div>
+  );
+}
 
 export default function Hero() {
   const ref = useRef(null);
+  const prefersReducedMotion = useReducedMotion();
   const { scrollY } = useScroll();
-  const y = useTransform(scrollY, [0, 700], [0, 140]);
-  const yShapes = useTransform(scrollY, [0, 700], [0, 60]);
-  const opacity = useTransform(scrollY, [0, 450], [1, 0]);
+  const yContent = useTransform(scrollY, [0, 600], [0, 80]);
+  const opacityContent = useTransform(scrollY, [0, 480], [1, 0]);
+
+  const scrollToSection = (selector) => {
+    document.querySelector(selector)?.scrollIntoView({ behavior: 'smooth' });
+  };
 
   return (
-    <section ref={ref} className="relative min-h-screen flex items-center overflow-hidden bg-[#070A12]">
+    <section
+      ref={ref}
+      className="relative hero-full flex flex-col items-center justify-center overflow-hidden bg-[#070A12] px-6 pt-24 pb-16"
+    >
+      {/* Subtle radial depth backdrop */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(ellipse 75% 60% at 50% 45%, rgba(37,99,235,0.12) 0%, rgba(7,10,18,0) 70%)',
+        }}
+      />
 
-      {/* Background */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        {/* Large XOHAN outline — parallax slower */}
-        <motion.div style={{ y }} className="logo-bg-text absolute select-none"
-          style={{ y, left: '-3%', top: '50%', transform: 'translateY(-50%)' }}>
-          XOHAN
-        </motion.div>
+      {/* Glowing orbital ring centerpiece */}
+      <OrbitalRing prefersReducedMotion={prefersReducedMotion} />
 
-        {/* Radial glow blobs */}
-        <motion.div style={{ y: yShapes }} className="absolute"
-          style={{ y: yShapes, width: '600px', height: '600px', borderRadius: '50%', background: 'radial-gradient(circle, rgba(37,99,235,0.1) 0%, transparent 70%)', top: '10%', left: '5%', filter: 'blur(60px)' }} />
-        <motion.div style={{ y: yShapes }} className="absolute"
-          style={{ y: yShapes, width: '400px', height: '400px', borderRadius: '50%', background: 'radial-gradient(circle, rgba(6,182,212,0.07) 0%, transparent 70%)', bottom: '10%', right: '10%', filter: 'blur(80px)' }} />
-
-        {/* Floating geometric shapes — parallax */}
-        <motion.div style={{ y: yShapes }}
-          className="shape-float absolute"
-          style={{ y: yShapes, top: '22%', left: '42%', width: '16px', height: '16px', border: '1.5px solid rgba(59,130,246,0.35)', transform: 'rotate(15deg)' }} />
-        <motion.div style={{ y: yShapes }}
-          className="shape-float2 absolute"
-          style={{ y: yShapes, top: '60%', left: '36%', width: '11px', height: '11px', border: '1.5px solid rgba(59,130,246,0.25)', transform: 'rotate(30deg)' }} />
-        <motion.div style={{ y: yShapes }}
-          className="shape-float3 absolute"
-          style={{ y: yShapes, top: '75%', left: '55%', width: '8px', height: '8px', border: '1.5px solid rgba(6,182,212,0.25)', transform: 'rotate(0deg)' }} />
-        <motion.div style={{ y: yShapes }}
-          className="shape-float absolute"
-          style={{ y: yShapes, top: '35%', left: '50%', width: '22px', height: '22px', border: '1.5px solid rgba(59,130,246,0.2)', transform: 'rotate(45deg)', animationDelay: '-2s' }} />
-        <motion.div style={{ y: yShapes }}
-          className="shape-float2 absolute"
-          style={{ y: yShapes, top: '48%', left: '28%', width: '9px', height: '9px', border: '1.5px solid rgba(99,102,241,0.3)', transform: 'rotate(20deg)' }} />
-      </div>
-
-      {/* Main content — RIGHT ALIGNED like reference */}
-      <div className="max-w-7xl mx-auto px-6 lg:px-10 w-full pt-28 pb-20 md:pt-36">
-        <motion.div
-          style={{ opacity }}
-          className="ml-auto max-w-2xl"
-          variants={stagger}
-          initial="hidden"
-          animate="show"
-        >
-          {/* Section label */}
-          <motion.div variants={item} className="flex items-center gap-3 mb-8">
-            <span className="text-blue-500 font-mono text-xs tracking-widest">—</span>
-            <span className="font-mono text-xs text-white/35 tracking-[0.2em] uppercase">
-              Discord &amp; UI/UX Designer
-            </span>
-          </motion.div>
-
-          {/* Name */}
-          <motion.div variants={item}>
-            <h1 className="font-display font-bold text-white leading-[1.0]"
-              style={{ fontSize: 'clamp(3.2rem, 7vw, 6.5rem)', letterSpacing: '-0.04em' }}>
-              Rowson<br />
-              Khan<br />
-              <span className="text-accent">XOHAN</span>
-            </h1>
-          </motion.div>
-
-          {/* Typed role line */}
-          <motion.div variants={item} className="mt-6 mb-7 flex items-center gap-2">
-            <span className="text-blue-400 font-mono text-sm">{'>'}</span>
-            <span className="font-mono text-sm text-white/60">{TYPED_ROLE}</span>
-            <span className="blink text-blue-400 font-mono text-sm">_</span>
-          </motion.div>
-
-          {/* Bio */}
-          <motion.p variants={item} className="text-white/50 text-base leading-relaxed max-w-lg mb-10">
-            I design Discord servers and digital interfaces that are built to grow, built to scale,
-            and built to last. 200+ servers completed. Every project from scratch.
-          </motion.p>
-
-          {/* CTAs */}
-          <motion.div variants={item} className="flex flex-wrap items-center gap-4">
-            <button
-              onClick={() => document.querySelector('#portfolio')?.scrollIntoView({ behavior: 'smooth' })}
-              className="btn-primary group"
-            >
-              View Projects
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </button>
-            <button
-              onClick={() => document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' })}
-              className="btn-outline"
-            >
-              Contact Me
-            </button>
-          </motion.div>
-
-          {/* Social links — below CTAs, clear of scroll indicator */}
-          <motion.div variants={item} className="flex flex-wrap items-center gap-6 mt-10">
-            {[
-              { label: 'Fiverr', href: 'https://www.fiverr.com/rifat_designer9' },
-              { label: 'Discord', href: 'https://discord.com/users/xohanisdead' },
-              { label: 'LinkedIn', href: 'https://www.linkedin.com/in/rowson-khan-80240b373/' },
-              { label: 'Email', href: 'mailto:rtiafnahta123@gmail.com' },
-            ].map(l => (
-              <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer"
-                className="link-draw font-mono text-xs text-white/30 hover:text-blue-400 tracking-widest uppercase transition-colors duration-200">
-                {l.label}
-              </a>
-            ))}
-          </motion.div>
-        </motion.div>
-      </div>
-
-      {/* SCROLL indicator — bottom RIGHT, away from social links */}
+      {/* Centered hero content */}
       <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 2, duration: 1 }}
-        className="absolute bottom-10 right-10 hidden md:flex flex-col items-center gap-3"
+        style={prefersReducedMotion ? undefined : { y: yContent, opacity: opacityContent }}
+        className="relative z-10 w-full max-w-6xl mx-auto flex flex-col items-center text-center mt-8 sm:mt-12"
       >
-        <div className="relative w-px h-12 bg-white/10 overflow-hidden">
-          <motion.div
-            className="absolute top-0 w-full bg-blue-500"
-            animate={{ height: ['0%', '100%'], top: ['0%', '100%'] }}
-            transition={{ duration: 1.5, repeat: Infinity, ease: 'linear' }}
-          />
+        {/* Oversized widely-spaced X O H A N typography with light-reveal */}
+        <div className="relative inline-flex items-center justify-center">
+          <h1
+            aria-label="XOHAN"
+            className="font-display font-medium uppercase text-white select-none flex items-center justify-center gap-[clamp(1.1rem,5vw,5.25rem)] leading-none"
+            style={{
+              fontSize: 'clamp(2.85rem, 9.2vw, 8.25rem)',
+              letterSpacing: '0',
+              textShadow:
+                '0 0 36px rgba(59,130,246,0.32), 0 0 12px rgba(255,255,255,0.16)',
+            }}
+          >
+            {LETTERS.map((char, index) => (
+              <motion.span
+                key={char}
+                initial={
+                  prefersReducedMotion
+                    ? { opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }
+                    : { opacity: 0, y: 16, scale: 0.92, filter: 'blur(16px)' }
+                }
+                animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
+                transition={{
+                  duration: prefersReducedMotion ? 0 : 1.05,
+                  delay: prefersReducedMotion ? 0 : 0.42 + index * 0.11,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                className="inline-block will-change-transform"
+              >
+                {char}
+              </motion.span>
+            ))}
+          </h1>
+
+          {/* Moving light-sweep shimmer across wordmark on entrance */}
+          {!prefersReducedMotion && (
+            <motion.div
+              aria-hidden="true"
+              initial={{ x: '-120%', opacity: 0 }}
+              animate={{ x: '130%', opacity: [0, 0.75, 0] }}
+              transition={{ duration: 1.5, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              className="pointer-events-none absolute inset-y-0 w-1/3"
+              style={{
+                background:
+                  'linear-gradient(90deg, transparent 0%, rgba(147,197,253,0.28) 50%, transparent 100%)',
+                filter: 'blur(18px)',
+              }}
+            />
+          )}
         </div>
-        <span className="font-mono text-[10px] text-white/20 tracking-[0.3em]" style={{ writingMode: 'vertical-rl' }}>SCROLL</span>
+
+        {/* Supporting tagline */}
+        <motion.p
+          initial={prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{
+            duration: prefersReducedMotion ? 0 : 0.9,
+            delay: prefersReducedMotion ? 0 : 1.1,
+            ease: [0.16, 1, 0.3, 1],
+          }}
+          className="mt-8 sm:mt-10 font-sans text-xs sm:text-sm md:text-[15px] uppercase tracking-[0.26em] text-white/65 max-w-xl"
+        >
+          Crafting Digital Experiences &amp; Brand Identities
+        </motion.p>
+
+        {/* Primary CTA buttons */}
+        <motion.div
+          initial={prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{
+            duration: prefersReducedMotion ? 0 : 0.9,
+            delay: prefersReducedMotion ? 0 : 1.28,
+            ease: [0.16, 1, 0.3, 1],
+          }}
+          className="mt-8 sm:mt-10 flex flex-wrap items-center justify-center gap-4"
+        >
+          <button
+            type="button"
+            onClick={() => scrollToSection('#portfolio')}
+            className="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-white text-[#070A12] font-sans font-semibold text-xs sm:text-sm tracking-wider uppercase transition-all duration-300 hover:bg-blue-50 hover:-translate-y-0.5 shadow-[0_0_28px_rgba(59,130,246,0.35)] hover:shadow-[0_0_40px_rgba(59,130,246,0.55)]"
+          >
+            <span>View My Work</span>
+            <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => scrollToSection('#contact')}
+            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-white/20 bg-white/[0.04] backdrop-blur-md text-white/90 font-sans font-semibold text-xs sm:text-sm tracking-wider uppercase transition-all duration-300 hover:border-blue-400/60 hover:bg-blue-500/15 hover:text-white hover:-translate-y-0.5 shadow-[0_0_20px_rgba(7,10,18,0.6)] hover:shadow-[0_0_26px_rgba(59,130,246,0.28)]"
+          >
+            <span>Hire Me</span>
+          </button>
+        </motion.div>
+      </motion.div>
+
+      {/* Subtle scroll indicator */}
+      <motion.div
+        aria-hidden="true"
+        initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: prefersReducedMotion ? 0 : 1.8, duration: 0.9 }}
+        className="absolute bottom-7 left-1/2 -translate-x-1/2 hidden md:flex flex-col items-center gap-2"
+      >
+        <div className="relative w-px h-10 bg-white/10 overflow-hidden">
+          {!prefersReducedMotion && (
+            <motion.div
+              className="absolute top-0 w-full bg-gradient-to-b from-blue-400 to-cyan-400"
+              animate={{ height: ['0%', '100%'], top: ['0%', '100%'] }}
+              transition={{ duration: 1.6, repeat: Infinity, ease: 'linear' }}
+            />
+          )}
+        </div>
       </motion.div>
     </section>
   );
