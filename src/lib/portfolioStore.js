@@ -19,7 +19,7 @@ const HEARTBEAT_TIMEOUT_MS = 16000;
 const ADMIN_HASHES = {
   email: 'a9889df28b11317c7fa7631e594603240351c957aaae11e38103466ebd5bafcd',
   password: '393ee753c585ef12d49673b1d0b8a8587216fbb4cd18571f6f6d08d1893e58a8',
-  route: '4a972e5f8ac7a06a34b8b5ca710f30fe38f1273a519b7510bf18bd2d107fa94c',
+  route: '7087f8f87ca5f1b12e04aeca74748d1986cf332d0017e723cceb9b01bdd375a4',
 };
 
 async function sha256Hex(str) {
