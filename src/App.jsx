@@ -11,6 +11,7 @@ import {
   createTicket,
   getCurrentTabTicketId,
   subscribeStore,
+  checkSecretAdminRoute,
 } from './lib/portfolioStore';
 import { motion, useReducedMotion } from 'framer-motion';
 import {
@@ -1344,22 +1345,21 @@ const KINETIC_SECTIONS = [
 ];
 
 export default function App() {
-  const [isAdminRoute, setIsAdminRoute] = useState(() => {
-    if (typeof window === 'undefined') return false;
-    return window.location.pathname.replace(/\/+$/, '') === '/admin' || window.location.hash === '#admin';
-  });
+  const [isAdminRoute, setIsAdminRoute] = useState(false);
   const [activeTicketId, setActiveTicketId] = useState(() => getCurrentTabTicketId());
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const syncRoute = () => {
-      setIsAdminRoute(
-        window.location.pathname.replace(/\/+$/, '') === '/admin' || window.location.hash === '#admin'
-      );
+    let active = true;
+    const syncRoute = async () => {
+      const matched = await checkSecretAdminRoute();
+      if (active) setIsAdminRoute(matched);
     };
+    syncRoute();
     window.addEventListener('popstate', syncRoute);
     window.addEventListener('hashchange', syncRoute);
     return () => {
+      active = false;
       window.removeEventListener('popstate', syncRoute);
       window.removeEventListener('hashchange', syncRoute);
     };
@@ -1545,11 +1545,7 @@ export default function App() {
     return (
       <AdminPanel
         onExit={() => {
-          if (window.location.pathname.replace(/\/+$/, '') === '/admin') {
-            window.history.pushState({}, '', '/');
-          } else if (window.location.hash === '#admin') {
-            window.location.hash = '';
-          }
+          window.history.pushState({}, '', '/');
           setIsAdminRoute(false);
         }}
       />

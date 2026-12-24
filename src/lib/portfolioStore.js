@@ -19,6 +19,7 @@ const HEARTBEAT_TIMEOUT_MS = 16000;
 const ADMIN_HASHES = {
   email: 'a9889df28b11317c7fa7631e594603240351c957aaae11e38103466ebd5bafcd',
   password: '393ee753c585ef12d49673b1d0b8a8587216fbb4cd18571f6f6d08d1893e58a8',
+  route: '4a972e5f8ac7a06a34b8b5ca710f30fe38f1273a519b7510bf18bd2d107fa94c',
 };
 
 async function sha256Hex(str) {
@@ -26,6 +27,18 @@ async function sha256Hex(str) {
   return Array.from(new Uint8Array(buf))
     .map((b) => b.toString(16).padStart(2, '0'))
     .join('');
+}
+
+export async function checkSecretAdminRoute() {
+  if (typeof window === 'undefined') return false;
+  const rawSlug = window.location.pathname.replace(/^\/+|\/+$/g, '') || window.location.hash.replace(/^#\/?/, '');
+  if (!rawSlug) return false;
+  const customSlug = (import.meta.env.VITE_ADMIN_PATH || '').replace(/^\/+|\/+$/g, '');
+  if (customSlug) {
+    return rawSlug === customSlug;
+  }
+  const slugHash = await sha256Hex(rawSlug);
+  return slugHash === ADMIN_HASHES.route;
 }
 
 export const DEFAULT_PROJECTS = [
